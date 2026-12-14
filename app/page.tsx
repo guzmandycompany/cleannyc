@@ -1,69 +1,95 @@
-import Image from "next/image";
+import QuoteForm from "@/components/QuoteForm";
+
+export const metadata = {
+  title: "Guzmandy Cleaning & Property LLC | Woodwork & Cleaning in NYC",
+  description:
+    "Custom closets, wood furniture and apartment cleaning in New York City. Fast quotes.",
+};
+
+const PHONE = "9296762553";
+const EMAIL = "guzmandycompany@gmail.com";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="bg-[#F1F1F1] text-[#1D446C]">
+      {/* Hero */}
+      <section className="bg-[#1D446C] px-5 py-14 text-center text-[#F1F1F1]">
+        <p className="text-sm uppercase tracking-widest opacity-80">New York City</p>
+        <h1 className="mx-auto mt-3 max-w-xl text-3xl font-bold sm:text-4xl">
+          Guzmandy Cleaning &amp; Property LLC
+        </h1>
+        <p className="mx-auto mt-4 max-w-md text-lg opacity-90">
+          Custom wood closets and furniture, plus professional apartment cleaning.
+          Get a quote fast.
+        </p>
+        <a
+          href="#quote"
+          className="mt-8 inline-block rounded bg-[#F1F1F1] px-8 py-3 font-semibold text-[#1D446C]"
+        >
+          Request a quote
+        </a>
+        <p className="mt-4 text-sm">
+          or call{" "}
+          <a href={`tel:+1${PHONE}`} className="underline">(929) 676-2553</a>
+        </p>
+      </section>
+
+      {/* Services */}
+      <section className="mx-auto grid max-w-3xl gap-4 px-5 py-12 sm:grid-cols-2">
+        <div className="rounded-lg border border-[#1D446C]/20 bg-white p-6">
+          <h2 className="text-xl font-bold">Custom woodwork</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            <li>Built-in closets</li>
+            <li>Shelves and storage</li>
+            <li>Wood furniture made to measure</li>
+          </ul>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="rounded-lg border border-[#1D446C]/20 bg-white p-6">
+          <h2 className="text-xl font-bold">Apartment cleaning</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5">
+            <li>Deep cleaning</li>
+            <li>Move-in / move-out</li>
+            <li>Post-construction cleanup</li>
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Gallery placeholder */}
+      <section className="mx-auto max-w-3xl px-5 pb-12">
+        <h2 className="text-2xl font-bold">Our work</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className="flex aspect-square items-center justify-center rounded-lg bg-[#1D446C]/10 text-sm"
+            >
+              Photo {n}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Quote form */}
+      <section id="quote" className="bg-[#1D446C] px-5 py-12">
+        <div className="mx-auto max-w-md">
+          <h2 className="mb-4 text-center text-2xl font-bold text-[#F1F1F1]">
+            Get your free quote
+          </h2>
+          <QuoteForm />
+        </div>
+      </section>
+
+      {/* Contact */}
+      <footer className="px-5 py-10 text-center">
+        <p className="font-semibold">Guzmandy Cleaning &amp; Property LLC</p>
+        <p className="mt-2">
+          <a href={`tel:+1${PHONE}`} className="underline">(929) 676-2553</a>
+        </p>
+        <p>
+          <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>
+        </p>
+        <p className="mt-2 text-sm opacity-70">Serving New York City</p>
+      </footer>
+    </main>
   );
 }
